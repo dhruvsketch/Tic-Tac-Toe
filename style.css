@@ -1,0 +1,329 @@
+/* Dev vs. Bugs Coding Theme + IDE-style grid */
+
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root{
+    --bg:#0b0f1a;
+    --panel:#0f172a;
+    --panel2:#0b1226;
+    --text:#e6f2ff;
+
+    --dev:#2ee59d;      /* green */
+    --bug:#ff4d6d;      /* red */
+    --warn:#ffcc00;
+
+    --cyan:#00e5ff;
+    --mag:#ff2bd6;
+
+    --border-dev: rgba(46, 229, 157, 0.55);
+    --border-bug: rgba(255, 77, 109, 0.55);
+
+    --shadow: rgba(0,0,0,0.55);
+}
+
+body{
+    min-height: 100vh;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+    color: var(--text);
+
+    background:
+        radial-gradient(900px 500px at 15% 10%, rgba(0,229,255,0.12), transparent 60%),
+        radial-gradient(700px 400px at 90% 15%, rgba(255,43,214,0.10), transparent 58%),
+        linear-gradient(180deg, #070a12, var(--bg));
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* IDE line numbers grid overlay */
+body::before{
+    content:"";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+
+    background:
+        linear-gradient(rgba(255,255,255,0.06) 1px, transparent 1px) 56px 0 / 56px 22px,
+        linear-gradient(90deg, rgba(255,255,255,0.05) 1px, transparent 1px) 0 0 / 22px 22px;
+
+    opacity: 0.55;
+}
+
+/* little “gutter” effect for line numbers */
+body::after{
+    content:"";
+    position: fixed;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 56px;
+    pointer-events: none;
+    background:
+        linear-gradient(180deg, rgba(0,0,0,0.35), rgba(0,0,0,0.0));
+    border-right: 1px solid rgba(255,255,255,0.08);
+    opacity: 0.7;
+}
+
+nav{
+    width: 100%;
+    height: 92px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+
+    background: rgba(10, 16, 30, 0.72);
+    border-bottom: 2px solid rgba(0,229,255,0.35);
+    backdrop-filter: blur(10px);
+    box-shadow: 0 16px 44px var(--shadow);
+}
+
+nav ul li{
+    list-style: none;
+    font-weight: 900;
+    font-size: 34px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+
+    text-shadow:
+        0 0 16px rgba(0,229,255,0.35),
+        0 0 22px rgba(255,43,214,0.18);
+}
+
+.gamecontainer{
+    margin-top: 50px;
+    width: min(980px, 96vw);
+
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 26px;
+
+    padding: 18px;
+    border-radius: 16px;
+
+    background: linear-gradient(180deg, rgba(255,255,255,0.04), rgba(255,255,255,0.01));
+    border: 1px solid rgba(0,229,255,0.20);
+
+    box-shadow:
+        0 28px 70px rgba(0,0,0,0.50),
+        0 0 34px rgba(0,229,255,0.12);
+
+    /* previously adjusted layout issues */
+    transform: translateX(14px);
+}
+
+.container{
+    display: grid;
+    grid-template-rows: repeat(3, 110px);
+    grid-template-columns: repeat(3, 110px);
+
+    gap: 0;
+
+    padding: 10px;
+
+    background: rgba(0,0,0,0.25);
+    border: 1px solid rgba(0,229,255,0.20);
+    border-radius: 14px;
+
+    box-shadow:
+        inset 0 0 0 1px rgba(255,43,214,0.10),
+        0 0 34px rgba(255,43,214,0.08);
+}
+
+.box{
+    border-right: 3px solid rgba(0,229,255,0.35);
+    border-bottom: 3px solid rgba(0,229,255,0.35);
+
+    display: grid;
+    place-items: center;
+
+    cursor: pointer;
+    user-select: none;
+
+    font-weight: 1000;
+    font-size: 68px;
+    letter-spacing: 2px;
+
+    background:
+        linear-gradient(180deg, rgba(255,255,255,0.04), rgba(255,255,255,0.01));
+
+    color: var(--text);
+
+    text-shadow: 0 0 14px rgba(0,229,255,0.35);
+}
+
+/* remove outer borders for corners */
+.bt-0{ border-top: 0 !important; }
+.bl-0{ border-left: 0 !important; }
+.br-0{ border-right: 0 !important; }
+.bb-0{ border-bottom: 0 !important; }
+
+.box:hover{
+    background:
+        linear-gradient(180deg, rgba(46,229,157,0.10), rgba(255,77,109,0.05));
+    transform: translateY(-1px);
+}
+
+.gameinfo{
+    min-width: 280px;
+    padding: 12px 14px;
+
+    background: rgba(0,0,0,0.22);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 14px;
+
+    box-shadow: 0 0 36px rgba(0,229,255,0.08);
+}
+
+h1{
+    font-size: 26px;
+    margin-bottom: 10px;
+    line-height: 1.1;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+
+    text-shadow:
+        0 0 16px rgba(0,229,255,0.30),
+        0 0 22px rgba(255,43,214,0.18);
+}
+
+.info{
+    margin-top: 12px;
+    padding: 12px 14px;
+    border-radius: 12px;
+
+    background: rgba(10, 16, 30, 0.45);
+    border: 1px solid rgba(0,229,255,0.25);
+
+    font-weight: 900;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+
+    box-shadow:
+        inset 0 0 0 1px rgba(255,43,214,0.10),
+        0 10px 24px rgba(0,0,0,0.35);
+}
+
+#reset{
+    margin-top: 12px;
+    width: 100%;
+
+    padding: 14px 16px;
+    border-radius: 12px;
+
+    background: rgba(0,0,0,0.35);
+    border: 1px solid rgba(46,229,157,0.35);
+
+    color: var(--text);
+    font-weight: 1000;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+
+    cursor: pointer;
+
+    box-shadow:
+        0 10px 24px rgba(0,0,0,0.45),
+        0 0 24px rgba(46,229,157,0.18);
+}
+
+#reset:hover{
+    transform: translateY(-1px);
+    border-color: rgba(46,229,157,0.55);
+}
+
+#reset:active{
+    transform: translateY(1px);
+}
+
+.imgbox{
+    margin-top: 14px;
+    display: flex;
+    justify-content: center;
+}
+
+/* Keep existing image but don’t break layout */
+.imgbox img{
+    width: 86px;
+    height: auto;
+    border-radius: 14px;
+
+    border: 1px solid rgba(0,229,255,0.22);
+    box-shadow:
+        0 0 30px rgba(255,43,214,0.12),
+        0 0 24px rgba(0,229,255,0.10);
+}
+
+/* Success / 404 overlay (used by script.js) */
+.gamecontainer{
+    position: relative;
+}
+
+.overlay{
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+
+    background: rgba(0,0,0,0.65);
+    backdrop-filter: blur(8px);
+    z-index: 20;
+}
+
+
+.overlay[hidden]{
+    display: none;
+}
+
+.overlay-inner{
+    width: min(720px, 92vw);
+    padding: 18px 18px 14px;
+
+    border-radius: 16px;
+    border: 1px solid rgba(255,255,255,0.10);
+
+    background:
+        linear-gradient(180deg, rgba(0,0,0,0.40), rgba(0,0,0,0.72));
+
+    box-shadow: 0 40px 100px rgba(0,0,0,0.6);
+}
+
+.overlay-title{
+    font-size: 28px;
+    font-weight: 1000;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 8px;
+}
+
+.overlay-sub{
+    font-size: 14px;
+    opacity: 0.95;
+    margin-bottom: 12px;
+}
+
+.overlay-code{
+    padding: 12px 14px;
+    border-radius: 12px;
+    border: 1px dashed rgba(255,255,255,0.18);
+    font-size: 14px;
+    line-height: 1.4;
+
+    background: rgba(0,0,0,0.35);
+}
+
+@media (max-width: 720px){
+    .gamecontainer{ flex-direction: column; transform: none; }
+    .container{ grid-template-rows: repeat(3, 86px); grid-template-columns: repeat(3, 86px); }
+    .box{ font-size: 52px; }
+    .gameinfo{ width: 100%; }
+    body::after{ width: 44px; }
+}
+
